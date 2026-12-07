@@ -40,6 +40,10 @@ export function DisclaimerBar() {
       <Link href={href("/platform#disclaimer")} className="underline underline-offset-2">
         {t.learnMore}
       </Link>
+      <span aria-hidden> · </span>
+      <Link href={href("/tour")} className="font-semibold underline underline-offset-2" data-testid="banner-tour">
+        {t.nav.tour}
+      </Link>
     </div>
   );
 }
@@ -221,6 +225,7 @@ export function Footer() {
     {
       title: tx({ en: "Prototype", ar: "النموذج" }),
       links: [
+        [t.nav.tour, "/tour"],
         [t.nav.platform, "/platform"],
         [t.nav.admin, "/admin"],
       ],
