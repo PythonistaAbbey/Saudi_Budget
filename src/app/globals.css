@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter Variable", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
-  --font-arabic: "IBM Plex Sans Arabic", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque Variable", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic-display: "Amiri", "IBM Plex Sans Arabic", serif;
 
   --color-ink: #070b14;
   --color-night: #0b1424;
@@ -56,13 +57,18 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 html[lang="ar"] body {
   font-family: var(--font-arabic);
   letter-spacing: 0 !important;
+}
+/* Arabic headings: Amiri (400/700 only), with room for its taller ascenders and descenders. */
+html[lang="ar"] :is(h1, h2, h3, h4, h5, h6):not([lang="en"]) {
+  font-family: var(--font-arabic-display);
+  font-weight: 700;
+  line-height: 1.4 !important;
 }
 html[lang="ar"] .tracking-tight,
 html[lang="ar"] .tracking-tighter,
@@ -128,4 +134,7 @@ html[lang="ar"] .uppercase { text-transform: none; }
 @media print {
   .no-print { display: none !important; }
   body { background: white; }
+}
+html[lang="ar"] h1:not([lang="en"]) {
+  line-height: 1.25 !important;
 }
